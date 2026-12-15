@@ -1,0 +1,35 @@
+== Sep-Oct 2025 holdout (trained on Jan-Aug) ==
+                                             MAE     RMSE     R2    MedAE  MAPE_%  clean_MAE  clean_RMSE  clean_R2  clean_MAPE_%  clean_Bias_%
+B0 equipment rate-per-mile               229.071  670.643  0.807  115.824  10.488    175.079     258.127     0.965         8.091         3.162
+B1 lane x equipment rate-per-mile        145.753  643.829  0.822   58.737   6.261     90.302     136.987     0.990         3.770        -1.081
+LightGBM (no trend)                      150.185  645.198  0.821   73.161   6.376     94.908     124.076     0.992         3.974        -3.957
+FINAL: Ridge(trend) + LightGBM residual   90.625  629.851  0.830   23.658   3.983     34.503      49.832     0.999         1.461        -0.659
+-- equipment
+              n    MAE  MAPE_pct  median_bias_pct
+equipment                                        
+Dry Van    5275  32.32      1.45            -0.52
+Flatbed    1746  38.38      1.56            -1.02
+Reefer     2358  36.52      1.41            -0.61
+-- price_band
+               n    MAE  MAPE_pct  median_bias_pct
+price_band                                        
+Q1 lowest   1876  11.16      1.44            -0.53
+Q2          1876  20.73      1.47            -0.57
+Q3          1875  30.24      1.47            -0.61
+Q4          1876  43.88      1.47            -0.67
+Q5 highest  1876  66.50      1.45            -0.76
+-- distance_band
+                  n    MAE  MAPE_pct  median_bias_pct
+distance_band                                        
+(0, 250]        544   7.24      1.52            -0.66
+(250, 500]     1511  13.56      1.43            -0.65
+(500, 1000]    2927  24.42      1.47            -0.61
+(1000, 1500]   1735  38.51      1.50            -0.59
+(1500, 2500]   2107  56.66      1.44            -0.65
+(2500, 4000]    555  74.79      1.39            -0.75
+-- quarter_end_window
+                            n    MAE  MAPE_pct  median_bias_pct
+quarter_end_window                                             
+last 30 days of quarter  4606  30.98      1.32            -0.10
+other days               4773  37.90      1.60            -1.16
+final model saved: /home/claude/freight-rate-prediction/models/final_model.joblib | rows used 47323 | label errors removed 677 | trend 0.58%/30d

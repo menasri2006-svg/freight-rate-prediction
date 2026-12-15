@@ -1,0 +1,80 @@
+{
+  "model": "LinearPlusGBM: Ridge(splines, time index) + LightGBM on residual",
+  "target": "log(posted_rate)",
+  "training_rows_total": 48000,
+  "training_rows_used": 47323,
+  "label_errors_removed": 677,
+  "training_dates": [
+    "2025-01-01",
+    "2025-10-31"
+  ],
+  "ridge_alpha": 0.1,
+  "lgbm_params": {
+    "learning_rate": 0.03,
+    "num_leaves": 31,
+    "min_child_samples": 50,
+    "n_estimators": 1000,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 5
+  },
+  "linear_features": [
+    "distance",
+    "log_distance",
+    "haversine",
+    "circuity",
+    "pickup_lat",
+    "pickup_lon",
+    "delivery_lat",
+    "delivery_lon",
+    "dlat",
+    "dlon",
+    "bearing_sin",
+    "bearing_cos",
+    "equipment_code",
+    "weight",
+    "weight_missing",
+    "market_index",
+    "dow",
+    "days_to_quarter_end",
+    "days_to_month_end",
+    "t_days"
+  ],
+  "gbm_features": [
+    "distance",
+    "log_distance",
+    "haversine",
+    "circuity",
+    "pickup_lat",
+    "pickup_lon",
+    "delivery_lat",
+    "delivery_lon",
+    "dlat",
+    "dlon",
+    "bearing_sin",
+    "bearing_cos",
+    "equipment_code",
+    "weight",
+    "weight_missing",
+    "market_index",
+    "dow",
+    "days_to_quarter_end",
+    "days_to_month_end"
+  ],
+  "implied_trend_log_per_30_days": 0.005836247630449575,
+  "in_sample_metrics_clean": {
+    "MAE": 27.551095974648266,
+    "RMSE": 39.796922949075075,
+    "R2": 0.9991356828506028,
+    "MedAE": 18.287713625711376,
+    "MAPE_%": 1.1767260606437646,
+    "Bias_%": -0.01569847459012008
+  },
+  "seed": 42,
+  "versions": {
+    "python": "3.13.18",
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  }
+}

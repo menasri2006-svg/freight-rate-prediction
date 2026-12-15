@@ -1,0 +1,52 @@
+== model comparison (rolling-origin CV, mean of 2 folds) ==
+B0 equipment rate-per-mile                       MAE  214.48 RMSE  658.56 MAPE 10.56 | clean MAE 163.06 clean MAPE 8.447 clean R2 0.9729 bias +0.34 (0s)
+B1 lane x equipment rate-per-mile                MAE  189.76 RMSE  659.88 MAPE  7.80 | clean MAE 137.93 clean MAPE 5.630 clean R2 0.9784 bias -3.79 (0s)
+Ridge (splines, no city, no trend)               MAE  109.78 RMSE  629.40 MAPE  4.66 | clean MAE  57.01 clean MAPE 2.418 clean R2 0.9965 bias -1.71 (0s)
+RandomForest                                     MAE  128.63 RMSE  635.83 MAPE  5.35 | clean MAE  76.03 clean MAPE 3.148 clean R2 0.9939 bias -2.75 (11s)
+ExtraTrees                                       MAE  127.50 RMSE  635.44 MAPE  5.33 | clean MAE  74.88 clean MAPE 3.119 clean R2 0.9941 bias -2.72 (7s)
+HistGradientBoosting                             MAE  113.17 RMSE  630.75 MAPE  4.75 | clean MAE  60.44 clean MAPE 2.523 clean R2 0.9962 bias -2.24 (2s)
+LightGBM                                         MAE  110.42 RMSE  630.32 MAPE  4.64 | clean MAE  57.64 clean MAPE 2.414 clean R2 0.9966 bias -2.14 (5s)
+LightGBM + time index (flat extrapolation)       MAE  103.30 RMSE  626.61 MAPE  4.41 | clean MAE  50.42 clean MAPE 2.127 clean R2 0.9972 bias -0.16 (4s)
+LightGBM + linear trend                          MAE   95.22 RMSE  623.97 MAPE  4.13 | clean MAE  42.29 clean MAPE 1.836 clean R2 0.9980 bias +0.38 (5s)
+Ridge (splines + trend)                          MAE   97.16 RMSE  624.65 MAPE  4.18 | clean MAE  44.26 clean MAPE 1.898 clean R2 0.9979 bias -0.10 (0s)
+Ridge (splines + city effects + trend)           MAE   90.76 RMSE  623.81 MAPE  3.86 | clean MAE  37.76 clean MAPE 1.567 clean R2 0.9984 bias +0.04 (0s)
+Ridge(city, trend) + LightGBM residual           MAE   87.21 RMSE  623.38 MAPE  3.73 | clean MAE  34.17 clean MAPE 1.438 clean R2 0.9987 bias +0.02 (2s)
+FINAL: Ridge(trend) + LightGBM residual          MAE   86.73 RMSE  623.57 MAPE  3.70 | clean MAE  33.68 clean MAPE 1.412 clean R2 0.9987 bias -0.11 (2s)
+== ablations of the final model ==
+FINAL (reference)                                MAE   86.73 RMSE  623.57 MAPE  3.70 | clean MAE  33.68 clean MAPE 1.412 clean R2 0.9987 bias -0.11 (2s)
++ quote_signal                                   MAE   89.11 RMSE  623.08 MAPE  3.80 | clean MAE  36.13 clean MAPE 1.523 clean R2 0.9985 bias +0.20 (2s)
+daily-mean market index instead of load-level    MAE   88.42 RMSE  624.35 MAPE  3.76 | clean MAE  35.38 clean MAPE 1.478 clean R2 0.9986 bias -0.33 (2s)
+- quarter/month-end features                     MAE  149.10 RMSE  633.76 MAPE  6.46 | clean MAE  96.92 clean MAPE 4.135 clean R2 0.9886 bias +2.97 (2s)
+- market index                                   MAE  145.90 RMSE  632.89 MAPE  6.33 | clean MAE  93.80 clean MAPE 4.006 clean R2 0.9883 bias +3.14 (2s)
+- time index (no trend)                          MAE  102.45 RMSE  628.24 MAPE  4.31 | clean MAE  49.58 clean MAPE 2.069 clean R2 0.9974 bias -1.71 (2s)
++ city one-hot effects in linear stage           MAE   87.21 RMSE  623.38 MAPE  3.73 | clean MAE  34.17 clean MAPE 1.438 clean R2 0.9987 bias +0.02 (2s)
++ city IDs in booster                            MAE   86.46 RMSE  623.53 MAPE  3.69 | clean MAE  33.41 clean MAPE 1.401 clean R2 0.9988 bias -0.10 (2s)
+- weight                                         MAE  112.48 RMSE  627.16 MAPE  4.79 | clean MAE  59.78 clean MAPE 2.517 clean R2 0.9963 bias -0.20 (1s)
+no label-error removal                           MAE  121.98 RMSE  629.33 MAPE  5.36 | clean MAE  69.42 clean MAPE 3.079 clean R2 0.9946 bias +0.74 (2s)
+== residual-booster tuning ==
+  {'learning_rate': 0.03, 'num_leaves': 31, 'min_child_samples': 50, 'n_estimators': 1000, 'colsample_bytree': 0.6, 'reg_lambda': 5} -> clean MAPE 1.412
+  {'learning_rate': 0.02, 'num_leaves': 63, 'min_child_samples': 50, 'n_estimators': 1000, 'colsample_bytree': 0.8, 'reg_lambda': 5} -> clean MAPE 1.405
+  {'learning_rate': 0.02, 'num_leaves': 63, 'min_child_samples': 20, 'n_estimators': 500, 'colsample_bytree': 0.8, 'reg_lambda': 5} -> clean MAPE 1.416
+  {'learning_rate': 0.05, 'num_leaves': 63, 'min_child_samples': 100, 'n_estimators': 2000, 'colsample_bytree': 0.8, 'reg_lambda': 0} -> clean MAPE 1.467
+  {'learning_rate': 0.05, 'num_leaves': 31, 'min_child_samples': 50, 'n_estimators': 1000, 'colsample_bytree': 0.6, 'reg_lambda': 5} -> clean MAPE 1.414
+  {'learning_rate': 0.05, 'num_leaves': 31, 'min_child_samples': 50, 'n_estimators': 2000, 'colsample_bytree': 0.8, 'reg_lambda': 1} -> clean MAPE 1.431
+  {'learning_rate': 0.03, 'num_leaves': 15, 'min_child_samples': 20, 'n_estimators': 1000, 'colsample_bytree': 1.0, 'reg_lambda': 0} -> clean MAPE 1.427
+  {'learning_rate': 0.05, 'num_leaves': 63, 'min_child_samples': 20, 'n_estimators': 1000, 'colsample_bytree': 0.6, 'reg_lambda': 5} -> clean MAPE 1.403
+  {'learning_rate': 0.05, 'num_leaves': 31, 'min_child_samples': 20, 'n_estimators': 2000, 'colsample_bytree': 0.8, 'reg_lambda': 5} -> clean MAPE 1.424
+  {'learning_rate': 0.05, 'num_leaves': 63, 'min_child_samples': 100, 'n_estimators': 500, 'colsample_bytree': 0.8, 'reg_lambda': 1} -> clean MAPE 1.415
+  {'learning_rate': 0.03, 'num_leaves': 15, 'min_child_samples': 50, 'n_estimators': 500, 'colsample_bytree': 1.0, 'reg_lambda': 5} -> clean MAPE 1.457
+  {'learning_rate': 0.05, 'num_leaves': 63, 'min_child_samples': 50, 'n_estimators': 2000, 'colsample_bytree': 0.8, 'reg_lambda': 0} -> clean MAPE 1.449
+  {'learning_rate': 0.05, 'num_leaves': 31, 'min_child_samples': 20, 'n_estimators': 1000, 'colsample_bytree': 1.0, 'reg_lambda': 0} -> clean MAPE 1.416
+== unseen-city stress test ==
+                                                        n  ...  Bias_%
+model                               subset                 ...        
+FINAL: Ridge(trend) + LGBM residual seen cities  7457.333  ...   0.355
+                                    unseen city  2080.667  ...   0.329
+LightGBM + linear trend             seen cities  7457.333  ...   1.404
+                                    unseen city  2080.667  ...   1.387
+Ridge (city + trend)                seen cities  7457.333  ...   0.687
+                                    unseen city  2080.667  ...   0.973
+Ridge(city, trend) + LGBM residual  seen cities  7457.333  ...   0.567
+                                    unseen city  2080.667  ...   0.824
+
+[8 rows x 4 columns]

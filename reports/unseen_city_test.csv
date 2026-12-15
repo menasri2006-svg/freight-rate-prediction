@@ -1,0 +1,9 @@
+model,subset,n,MAE,MAPE_%,Bias_%
+FINAL: Ridge(trend) + LGBM residual,seen cities,7457.333,31.517,1.387,0.355
+FINAL: Ridge(trend) + LGBM residual,unseen city,2080.667,39.823,1.6,0.329
+LightGBM + linear trend,seen cities,7457.333,45.64,2.07,1.404
+LightGBM + linear trend,unseen city,2080.667,54.351,2.234,1.387
+Ridge (city + trend),seen cities,7457.333,36.321,1.581,0.687
+Ridge (city + trend),unseen city,2080.667,52.77,2.002,0.973
+"Ridge(city, trend) + LGBM residual",seen cities,7457.333,33.247,1.468,0.567
+"Ridge(city, trend) + LGBM residual",unseen city,2080.667,51.211,1.981,0.824

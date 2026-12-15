@@ -1,0 +1,18 @@
+{
+  "dec_min": 831.1865414701292,
+  "dec_max": 880.1318606995893,
+  "dec_mean": 853.6506012743829,
+  "dec_first": 831.1865414701292,
+  "dec_last": 880.1318606995893,
+  "rise_dec1_to_dec31_pct": 5.888608247059679,
+  "effect_quarter_end_pct_dec31": 3.0475084018001253,
+  "effect_trend_pct_dec31": 0.5853311704220321,
+  "weekly_swing_from_market_index_pct": 2.914338330395367,
+  "historical_lane_dry_van_loads": 21,
+  "historical_lane_rate_range": [
+    757.93,
+    934.37
+  ],
+  "historical_lane_rate_per_mile_median": 2.2334343156155327,
+  "dec_rate_per_mile_mean": 2.371251670206619
+}

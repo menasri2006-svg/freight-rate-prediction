@@ -1,0 +1,33 @@
+== by equipment ==
+              n    MAE  MAPE_pct  median_bias_pct
+equipment                                        
+Dry Van    5275  32.32      1.45            -0.52
+Flatbed    1746  38.38      1.56            -1.02
+Reefer     2358  36.52      1.41            -0.61
+
+== by price_band ==
+               n    MAE  MAPE_pct  median_bias_pct
+price_band                                        
+Q1 lowest   1876  11.16      1.44            -0.53
+Q2          1876  20.73      1.47            -0.57
+Q3          1875  30.24      1.47            -0.61
+Q4          1876  43.88      1.47            -0.67
+Q5 highest  1876  66.50      1.45            -0.76
+
+== by distance_band ==
+                  n    MAE  MAPE_pct  median_bias_pct
+distance_band                                        
+(0, 250]        544   7.24      1.52            -0.66
+(250, 500]     1511  13.56      1.43            -0.65
+(500, 1000]    2927  24.42      1.47            -0.61
+(1000, 1500]   1735  38.51      1.50            -0.59
+(1500, 2500]   2107  56.66      1.44            -0.65
+(2500, 4000]    555  74.79      1.39            -0.75
+
+== by quarter_end_window ==
+                            n    MAE  MAPE_pct  median_bias_pct
+quarter_end_window                                             
+last 30 days of quarter  4606  30.98      1.32            -0.10
+other days               4773  37.90      1.60            -1.16
+
+label-error rows in holdout: 144 of 9523
